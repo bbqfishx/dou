@@ -1,8 +1,8 @@
-body[data-page="cow"] {
+body[data-page="gacha"] {
     background: #2a2238;
 }
 
-body[data-page="cow"] .app-layout {
+body[data-page="gacha"] .app-layout {
     background:
         linear-gradient(135deg, rgba(255, 250, 247, 0.1) 25%, transparent 25%) 0 0 / 24px 24px,
         radial-gradient(circle at 16% 18%, rgba(239, 139, 182, 0.36) 0 12%, transparent 28%),
@@ -858,7 +858,7 @@ body[data-page="cow"] .app-layout {
     }
 }
 
-/* Fidelity overrides from the original cow machine art. */
+/* Fidelity overrides from the original gacha machine art. */
 :root {
     --kuromi-bg: #202020;
     --kuromi-ink: #5f4f3a;
@@ -870,14 +870,14 @@ body[data-page="cow"] .app-layout {
 }
 
 @media (min-width: 901px) and (max-width: 1180px) {
-    body[data-page="cow"] .app-layout {
+    body[data-page="gacha"] .app-layout {
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
     }
 
-    body[data-page="cow"] .settings-column,
-    body[data-page="cow"] .content-column,
-    body[data-page="cow"] .inventory-column {
+    body[data-page="gacha"] .settings-column,
+    body[data-page="gacha"] .content-column,
+    body[data-page="gacha"] .inventory-column {
         grid-column: span 4 / span 4;
         min-height: 100vh;
         padding: 24px;

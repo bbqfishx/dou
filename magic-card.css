@@ -1,8 +1,8 @@
-body[data-page="card"] {
+body[data-page="magic-card"] {
     background: #10282f;
 }
 
-body[data-page="card"] .app-layout {
+body[data-page="magic-card"] .app-layout {
     background:
         radial-gradient(circle at 50% 42%, rgba(83, 234, 220, 0.11) 0 8%, transparent 32%),
         radial-gradient(circle at 18% 20%, rgba(133, 128, 196, 0.2) 0 6%, transparent 26%),
