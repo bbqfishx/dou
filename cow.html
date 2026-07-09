@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>轉蛋機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <script>
+        window.assetVersion = Date.now();
+        document.write(`<link rel="stylesheet" href="./common.css?v=${window.assetVersion}" />`);
+        document.write(`<link rel="stylesheet" href="./cow.css?v=${window.assetVersion}" />`);
+    </script>
+</head>
+<body data-page="cow">
+    <div class="app-layout">
+        <aside class="settings-column" data-common-region="settings"></aside>
+
+        <main class="content-column gacha-column">
+            <section class="gacha-zone" aria-label="酷洛米風轉蛋機">
+                <div class="machine-scene" id="machineScene">
+                    <div class="drop-layer" id="dropLayer" aria-hidden="true"></div>
+
+                    <div class="inventory-summary" aria-live="polite">
+                        <span class="inventory-summary-label">剩餘轉蛋</span>
+                        <strong class="inventory-summary-value" id="inventoryTotalRemaining">0</strong>
+                    </div>
+
+                    <div class="machine-frame">
+                        <div class="gacha-machine" id="gachaMachine">
+                            <div class="machine-hat" aria-hidden="true">
+                                <span class="kuromi-ear ear-left"></span>
+                                <span class="kuromi-ear ear-right"></span>
+                                <span class="skull-mark"><span class="skull-nose"></span></span>
+                            </div>
+
+                            <div class="dome-wrap" id="domeWrap">
+                                <div class="machine-dome" id="machineDome">
+                                    <span class="dome-shine"></span>
+                                </div>
+                                <div class="dome-ring"></div>
+                            </div>
+
+                            <div class="machine-body">
+                                <div class="knob-dock">
+                                    <button class="draw-control" type="button" data-draw="1" aria-label="單抽">
+                                        <span class="knob-face"><span class="knob-pointer"></span></span>
+                                        <span class="knob-label">單抽</span>
+                                    </button>
+                                    <button class="draw-control" type="button" data-draw="5" aria-label="5抽">
+                                        <span class="knob-face"><span class="knob-pointer"></span></span>
+                                        <span class="knob-label">5抽</span>
+                                    </button>
+                                </div>
+                                <div class="outlet-stack" aria-hidden="true">
+                                    <div class="machine-mouth"></div>
+                                    <div class="chute-target" id="chuteTarget"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal-stage" id="revealStage" aria-hidden="true">
+                        <div class="status-line" id="gachaStatus" aria-live="polite">待機中</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <aside class="inventory-column" data-common-region="inventory"></aside>
+    </div>
+
+    <div class="fx-layer" id="fxLayer" aria-hidden="true">
+        <div class="fx-burst-stage" id="fxBurstStage">
+            <div class="burst-core" id="burstCore"></div>
+        </div>
+    </div>
+
+    <div class="prize-modal" id="prizeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="prizeModalTitle">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="prize-dialog">
+            <button class="modal-close" type="button" data-close-modal aria-label="關閉">&times;</button>
+            <p class="modal-kicker">Prize Reveal</p>
+            <h2 class="modal-title" id="prizeModalTitle">獲得獎項</h2>
+            <div class="modal-prize-grid" id="modalPrizeGrid"></div>
+        </div>
+    </div>
+
+    <script>
+        document.write(`<script src="./common.js?v=${window.assetVersion || Date.now()}"><\/script>`);
+        document.write(`<script src="./cow.js?v=${window.assetVersion || Date.now()}"><\/script>`);
+    </script>
+</body>
+</html>

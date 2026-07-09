@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>獎項管理</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <script>
+        window.assetVersion = Date.now();
+        document.write(`<link rel="stylesheet" href="./common.css?v=${window.assetVersion}" />`);
+        document.write(`<link rel="stylesheet" href="./card.css?v=${window.assetVersion}" />`);
+    </script>
+</head>
+<body data-page="card">
+    <div class="app-layout">
+        <aside class="settings-column" data-common-region="settings"></aside>
+
+        <main class="content-column">
+            <section class="content-stage" aria-label="魔法卡牌抽獎區">
+                <div class="arcane-board" id="arcaneBoard">
+                    <div class="arcane-orbit" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="arcane-status" aria-live="polite">
+                        <span class="arcane-stock">
+                            <span>剩餘</span>
+                            <strong id="deckRemainingCount">0</strong>
+                        </span>
+                    </div>
+
+                    <div class="deck-area">
+                        <button class="deck-stack" id="cardDeckButton" type="button" aria-label="抽出候選卡牌">
+                            <span class="deck-card deck-card-back deck-card-1" aria-hidden="true"></span>
+                            <span class="deck-card deck-card-back deck-card-2" aria-hidden="true"></span>
+                            <span class="deck-card deck-card-back deck-card-3" aria-hidden="true">
+                                <span class="deck-sigil">
+                                    <span class="sigil-ring"></span>
+                                    <span class="sigil-core"></span>
+                                </span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="card-fan" id="cardFan" aria-live="polite"></div>
+
+                    <button class="arcane-confirm" id="arcaneConfirmButton" type="button" hidden>確認</button>
+                </div>
+            </section>
+        </main>
+
+        <aside class="inventory-column" data-common-region="inventory"></aside>
+    </div>
+
+    <script>
+        document.write(`<script src="./common.js?v=${window.assetVersion || Date.now()}"><\/script>`);
+        document.write(`<script src="./card.js?v=${window.assetVersion || Date.now()}"><\/script>`);
+    </script>
+</body>
+</html>

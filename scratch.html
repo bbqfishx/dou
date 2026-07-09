@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>刮刮樂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <script>
+        window.assetVersion = Date.now();
+        document.write(`<link rel="stylesheet" href="./common.css?v=${window.assetVersion}" />`);
+        document.write(`<link rel="stylesheet" href="./scratch.css?v=${window.assetVersion}" />`);
+    </script>
+</head>
+<body data-page="scratch">
+    <div class="app-layout">
+        <aside class="settings-column" data-common-region="settings"></aside>
+
+        <main class="content-column">
+            <section class="scratch-stage" aria-label="刮刮樂抽獎區">
+                <div class="scratch-board" id="scratchBoard">
+                    <div class="scratch-aura" aria-hidden="true"></div>
+
+                    <div class="scratch-stock" aria-live="polite">
+                        <span>剩餘</span>
+                        <strong id="scratchRemainingCount">0</strong>
+                    </div>
+
+                    <div class="scratch-ticket-wrap">
+                        <article class="scratch-ticket" id="scratchTicket" aria-live="polite">
+                            <section class="scratch-zone scratch-prize-zone" id="scratchPrizeZone" aria-label="兌獎區">
+                                <div class="scratch-zone-heading">兌獎區</div>
+                                <div class="scratch-prize" id="scratchPrizeResult">
+                                    <strong class="scratch-prize-symbol" id="scratchPrizeSymbol">?</strong>
+                                    <span class="scratch-prize-rarity" id="scratchPrizeRarity">刮刮樂</span>
+                                    <span class="scratch-prize-name" id="scratchPrizeName">待機中</span>
+                                </div>
+                                <canvas class="scratch-canvas scratch-prize-canvas" id="scratchPrizeCanvas" aria-hidden="true"></canvas>
+                            </section>
+
+                            <section class="scratch-zone scratch-hint-zone" id="scratchHintZone" aria-label="提示區">
+                                <div class="scratch-zone-heading">提示區</div>
+                                <div class="scratch-hints" id="scratchHintList" aria-live="polite"></div>
+                                <canvas class="scratch-canvas scratch-hint-canvas" id="scratchHintCanvas" aria-hidden="true"></canvas>
+                            </section>
+                        </article>
+                    </div>
+
+                    <div class="scratch-actions">
+                        <button class="scratch-action scratch-action-primary" id="scratchDrawButton" type="button">抽取刮刮卡</button>
+                        <button class="scratch-action" id="scratchRevealButton" type="button" disabled>全部刮開</button>
+                        <button class="scratch-action scratch-confirm" id="scratchConfirmButton" type="button" hidden>確認</button>
+                    </div>
+
+                    <div class="scratch-status-line" id="scratchStatus" aria-live="polite">待機中</div>
+                </div>
+            </section>
+        </main>
+
+        <aside class="inventory-column" data-common-region="inventory"></aside>
+    </div>
+
+    <script>
+        document.write(`<script src="./common.js?v=${window.assetVersion || Date.now()}"><\/script>`);
+        document.write(`<script src="./scratch.js?v=${window.assetVersion || Date.now()}"><\/script>`);
+    </script>
+</body>
+</html>

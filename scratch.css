@@ -1,0 +1,707 @@
+body[data-page="scratch"] {
+    background: #302540;
+}
+
+body[data-page="scratch"] .app-layout {
+    background:
+        radial-gradient(circle at 50% 26%, rgba(239, 139, 182, 0.22) 0 7%, transparent 31%),
+        radial-gradient(circle at 18% 72%, rgba(205, 188, 247, 0.18) 0 8%, transparent 28%),
+        radial-gradient(circle at 84% 18%, rgba(244, 174, 213, 0.18) 0 7%, transparent 29%),
+        linear-gradient(180deg, #302540 0%, #4b3868 54%, #73506f 100%);
+}
+
+.content-column {
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.scratch-stage {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 590px;
+    min-height: 640px;
+    margin: 0 auto;
+    align-items: stretch;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #fff7fc;
+    box-shadow: none;
+}
+
+.scratch-board {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    width: 100%;
+    min-height: 640px;
+    grid-template-rows: 44px minmax(0, 1fr) 46px 28px;
+    gap: 14px;
+    padding: 26px 22px 20px;
+}
+
+.scratch-board::before {
+    display: none;
+}
+
+.scratch-aura {
+    display: none;
+}
+
+.scratch-aura::before,
+.scratch-aura::after {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(239, 178, 220, 0.2);
+    border-radius: 999px;
+    content: "";
+}
+
+.scratch-aura::after {
+    inset: 42px;
+    border-color: rgba(205, 188, 247, 0.22);
+}
+
+.scratch-stock {
+    justify-self: center;
+    align-self: start;
+    display: inline-grid;
+    grid-template-columns: auto auto;
+    align-items: baseline;
+    min-width: 104px;
+    gap: 10px;
+    padding: 8px 16px;
+    border: 1px solid rgba(229, 198, 236, 0.42);
+    border-radius: 999px;
+    background:
+        linear-gradient(180deg, rgba(255, 247, 252, 0.12), rgba(255, 247, 252, 0.035)),
+        rgba(48, 37, 64, 0.64);
+    box-shadow:
+        0 0 18px rgba(205, 188, 247, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    color: rgba(255, 247, 252, 0.84);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.scratch-stock strong {
+    color: rgba(255, 184, 225, 0.98);
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.scratch-ticket-wrap {
+    display: grid;
+    min-width: 0;
+    place-items: center;
+}
+
+.scratch-picker {
+    display: grid;
+    width: min(100%, 372px);
+    min-height: 96px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    justify-self: center;
+    gap: 12px;
+}
+
+.scratch-picker:empty {
+    display: none;
+}
+
+.scratch-choice {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    aspect-ratio: 5 / 3.45;
+    place-items: center;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid rgba(239, 178, 220, 0.68);
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 34% 26%, rgba(255, 247, 252, 0.42), transparent 28%),
+        radial-gradient(circle at 62% 68%, rgba(205, 188, 247, 0.24), transparent 36%),
+        linear-gradient(155deg, rgba(84, 62, 116, 0.98), rgba(126, 83, 128, 0.94));
+    color: #fff7fc;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(14px) rotate(var(--choice-tilt, 0deg)) scale(0.92);
+    animation: scratchChoiceIn 0.34s var(--choice-delay, 0ms) cubic-bezier(0.2, 0.86, 0.24, 1) forwards;
+    box-shadow:
+        0 10px 18px rgba(35, 24, 52, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: transform 0.18s ease, filter 0.18s ease, border-color 0.18s ease;
+}
+
+.scratch-choice::before,
+.scratch-choice::after {
+    position: absolute;
+    content: "";
+    pointer-events: none;
+}
+
+.scratch-choice::before {
+    inset: 10px;
+    border: 1px solid rgba(255, 247, 252, 0.32);
+    border-radius: 9px;
+}
+
+.scratch-choice::after {
+    width: 44%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 184, 225, 0.58);
+    border-radius: 28%;
+    box-shadow:
+        0 0 16px rgba(239, 139, 182, 0.26),
+        inset 0 0 14px rgba(205, 188, 247, 0.16);
+    transform: rotate(45deg);
+}
+
+.scratch-choice-mark {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(205, 188, 247, 0.64);
+    border-radius: 999px;
+    background: rgba(255, 247, 252, 0.12);
+    color: rgba(255, 184, 225, 0.98);
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow: 0 0 16px rgba(239, 139, 182, 0.2);
+}
+
+.scratch-choice-label {
+    position: absolute;
+    right: 9px;
+    bottom: 7px;
+    z-index: 1;
+    color: rgba(255, 247, 252, 0.78);
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.scratch-choice:hover:not(:disabled),
+.scratch-choice:focus-visible {
+    border-color: rgba(255, 184, 225, 0.96);
+    filter: brightness(1.1);
+    transform: translateY(-4px) rotate(var(--choice-tilt, 0deg)) scale(1.03);
+}
+
+.scratch-choice.is-selected {
+    animation: scratchChoiceSelected 0.36s ease forwards;
+}
+
+.scratch-board.is-picking .scratch-ticket {
+    opacity: 0.58;
+    transform: scale(0.96);
+}
+
+.scratch-ticket {
+    position: relative;
+    display: grid;
+    width: min(100%, 438px);
+    aspect-ratio: 0.92 / 1;
+    grid-template-rows: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    overflow: hidden;
+    border: 2px solid color-mix(in srgb, var(--scratch-tone, #d8a7d7) 48%, rgba(255, 247, 252, 0.5));
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--scratch-tone, #d8a7d7) 16%, transparent) 0 25%, transparent 58%),
+        linear-gradient(180deg, rgba(78, 60, 96, 0.96), rgba(57, 43, 75, 0.98));
+    color: #fff7fc;
+    box-shadow:
+        0 22px 34px rgba(35, 24, 52, 0.36),
+        0 0 0 1px color-mix(in srgb, var(--scratch-tone, #d8a7d7) 22%, rgba(255, 247, 252, 0.16)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transform: none;
+}
+
+.scratch-zone {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.scratch-prize-zone {
+    border-bottom: 1px dashed rgba(255, 247, 252, 0.28);
+}
+
+.scratch-hint-zone {
+    background:
+        linear-gradient(180deg, rgba(255, 247, 252, 0.055), rgba(255, 247, 252, 0.025)),
+        rgba(48, 37, 64, 0.22);
+}
+
+.scratch-zone-heading {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    z-index: 1;
+    color: rgba(255, 247, 252, 0.64);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.scratch-ticket::before,
+.scratch-ticket::after {
+    display: none;
+}
+
+.scratch-ticket::after {
+    display: none;
+}
+
+.scratch-board.has-ticket .scratch-ticket {
+    animation: ticketEnter 0.38s cubic-bezier(0.2, 0.86, 0.24, 1) both;
+}
+
+.scratch-board.is-complete .scratch-ticket {
+    transform: none;
+}
+
+.scratch-prize {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    min-width: 0;
+    place-items: center;
+    align-content: center;
+    gap: 6px;
+    padding: 26px 24px 16px;
+    background:
+        radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--scratch-tone, #d8a7d7) 15%, transparent) 0 28%, transparent 58%),
+        linear-gradient(180deg, rgba(255, 247, 252, 0.07), rgba(255, 247, 252, 0.025));
+    text-align: center;
+}
+
+.scratch-hints {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    min-width: 0;
+    align-content: center;
+    gap: 10px;
+    padding: 38px 24px 24px;
+}
+
+.scratch-hint-card {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(44px, auto) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid color-mix(in srgb, var(--scratch-tone, #d8a7d7) 48%, rgba(255, 247, 252, 0.32));
+    border-radius: 10px;
+    background:
+        linear-gradient(180deg, rgba(255, 247, 252, 0.1), rgba(255, 247, 252, 0.035)),
+        rgba(54, 42, 72, 0.68);
+    box-shadow:
+        inset 5px 0 0 color-mix(in srgb, var(--scratch-tone, #d8a7d7) 78%, rgba(255, 247, 252, 0.08)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 8px 18px rgba(35, 24, 52, 0.16);
+    opacity: 0;
+    transform: translateY(8px);
+    animation: hintIn 0.28s var(--hint-delay, 0ms) ease forwards;
+}
+
+.scratch-hint-rarity {
+    display: inline-grid;
+    min-width: 44px;
+    min-height: 28px;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--scratch-tone, #d8a7d7) 46%, rgba(255, 247, 252, 0.42));
+    background:
+        linear-gradient(180deg, rgba(255, 247, 252, 0.7), rgba(255, 247, 252, 0.32)),
+        color-mix(in srgb, var(--scratch-tone, #d8a7d7) 52%, rgba(255, 247, 252, 0.28));
+    color: #342841;
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 0 1px 0 rgba(255, 247, 252, 0.42);
+}
+
+.scratch-hint-name {
+    min-width: 0;
+    color: #fff7fc;
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+}
+
+.scratch-hint-placeholder {
+    display: grid;
+    min-height: 92px;
+    place-items: center;
+    color: rgba(255, 247, 252, 0.54);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.scratch-prize-symbol {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 76px;
+    height: 76px;
+    place-items: center;
+    border: 2px solid color-mix(in srgb, var(--scratch-tone, #d8a7d7) 62%, rgba(255, 247, 252, 0.48));
+    border-radius: 999px;
+    background:
+        radial-gradient(circle at 35% 28%, rgba(255, 247, 252, 0.82), transparent 24%),
+        linear-gradient(180deg, rgba(255, 247, 252, 0.86), rgba(255, 247, 252, 0.45)),
+        color-mix(in srgb, var(--scratch-tone, #d8a7d7) 34%, rgba(255, 247, 252, 0.34));
+    color: #372a45;
+    font-size: 35px;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 0 1px 0 rgba(255, 247, 252, 0.5);
+    box-shadow:
+        0 0 22px color-mix(in srgb, var(--scratch-tone, #d8a7d7) 34%, transparent),
+        inset 0 0 18px rgba(255, 247, 252, 0.24);
+}
+
+.scratch-prize-rarity {
+    position: relative;
+    z-index: 1;
+    color: #fff7fc;
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow:
+        0 1px 0 rgba(35, 24, 52, 0.68),
+        0 0 12px color-mix(in srgb, var(--scratch-tone, #d8a7d7) 42%, transparent);
+}
+
+.scratch-prize-name {
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    color: #fff7fc;
+    font-size: 27px;
+    font-weight: 900;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+    text-shadow:
+        0 2px 0 rgba(35, 24, 52, 0.58),
+        0 0 18px color-mix(in srgb, var(--scratch-tone, #d8a7d7) 30%, transparent);
+}
+
+.scratch-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+    transition: opacity 0.24s ease;
+}
+
+.scratch-canvas:active {
+    cursor: grabbing;
+}
+
+.scratch-board:not(.has-ticket) .scratch-canvas,
+.scratch-board.is-complete .scratch-canvas {
+    pointer-events: none;
+}
+
+.scratch-board:not(.is-hint-ready) .scratch-hint-canvas,
+.scratch-board:not(.is-prize-ready) .scratch-prize-canvas {
+    pointer-events: none;
+}
+
+.scratch-board:not(.has-ticket) .scratch-canvas {
+    opacity: 0;
+}
+
+.scratch-board.is-complete .scratch-canvas {
+    opacity: 0;
+}
+
+.scratch-board.is-scratching .scratch-ticket {
+    box-shadow:
+        0 22px 32px rgba(35, 24, 52, 0.38),
+        0 0 28px rgba(205, 188, 247, 0.2),
+        0 0 0 1px rgba(239, 178, 220, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.scratch-board.is-complete .scratch-prize-symbol {
+    animation: prizePop 0.46s cubic-bezier(0.22, 0.9, 0.24, 1.35) both;
+}
+
+.scratch-actions {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.scratch-action {
+    min-width: 116px;
+    min-height: 38px;
+    padding: 8px 16px;
+    border: 1px solid rgba(239, 178, 220, 0.56);
+    border-radius: 999px;
+    background:
+        linear-gradient(180deg, rgba(255, 247, 252, 0.16), rgba(255, 247, 252, 0.04)),
+        rgba(48, 37, 64, 0.62);
+    color: #fff7fc;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 8px 18px rgba(35, 24, 52, 0.22);
+    transition: transform 0.16s ease, border-color 0.16s ease, filter 0.16s ease, opacity 0.16s ease;
+}
+
+.scratch-action-primary,
+.scratch-confirm {
+    border-color: rgba(205, 188, 247, 0.64);
+    background:
+        linear-gradient(180deg, rgba(239, 139, 182, 0.28), rgba(205, 188, 247, 0.08)),
+        rgba(57, 43, 77, 0.7);
+}
+
+.scratch-action:hover:not(:disabled),
+.scratch-action:focus-visible {
+    filter: brightness(1.14);
+    transform: translateY(-1px);
+}
+
+.scratch-action:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.scratch-action:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+    transform: none;
+}
+
+.scratch-action[hidden] {
+    display: none;
+}
+
+.scratch-status-line {
+    min-width: 0;
+    align-self: center;
+    color: rgba(255, 247, 252, 0.72);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.scratch-board.is-alert .scratch-stock,
+.scratch-board.is-alert .scratch-ticket {
+    animation: scratchAlert 0.48s ease;
+}
+
+@keyframes ticketEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.94);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes hintIn {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scratchChoiceIn {
+    0% {
+        opacity: 0;
+        transform: translateY(16px) rotate(var(--choice-tilt, 0deg)) scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--choice-tilt, 0deg)) scale(1);
+    }
+}
+
+@keyframes scratchChoiceSelected {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--choice-tilt, 0deg)) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-18px) rotate(0deg) scale(1.12);
+    }
+}
+
+@keyframes prizePop {
+    0% {
+        filter: brightness(1);
+        transform: scale(0.82);
+    }
+
+    62% {
+        filter: brightness(1.38);
+        transform: scale(1.09);
+    }
+
+    100% {
+        filter: brightness(1);
+        transform: scale(1);
+    }
+}
+
+@keyframes scratchAlert {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    24% {
+        transform: translateX(-5px);
+    }
+
+    52% {
+        transform: translateX(5px);
+    }
+}
+
+@media (max-width: 1180px) {
+    .scratch-stage {
+        min-height: 640px;
+    }
+}
+
+@media (max-width: 640px) {
+    .scratch-stage {
+        min-height: 590px;
+    }
+
+    .scratch-board {
+        min-height: 590px;
+        grid-template-rows: 40px minmax(0, 1fr) auto 28px;
+        gap: 12px;
+        padding: 18px 14px 16px;
+    }
+
+    .scratch-picker {
+        width: min(100%, 320px);
+        min-height: 78px;
+        gap: 8px;
+    }
+
+    .scratch-choice {
+        border-radius: 10px;
+    }
+
+    .scratch-choice-mark {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+
+    .scratch-choice-label {
+        right: 7px;
+        bottom: 6px;
+        font-size: 10px;
+    }
+
+    .scratch-ticket {
+        width: min(100%, 344px);
+        aspect-ratio: 0.8 / 1;
+    }
+
+    .scratch-zone-heading {
+        top: 10px;
+        left: 12px;
+        font-size: 11px;
+    }
+
+    .scratch-prize {
+        gap: 6px;
+        padding: 24px 16px 14px;
+    }
+
+    .scratch-prize-symbol {
+        width: 64px;
+        height: 64px;
+        font-size: 30px;
+    }
+
+    .scratch-prize-rarity {
+        font-size: 18px;
+    }
+
+    .scratch-prize-name {
+        font-size: 22px;
+    }
+
+    .scratch-hints {
+        gap: 7px;
+        padding: 32px 14px 16px;
+    }
+
+    .scratch-hint-card {
+        grid-template-columns: minmax(40px, auto) minmax(0, 1fr);
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 9px;
+    }
+
+    .scratch-hint-rarity {
+        min-width: 40px;
+        min-height: 25px;
+        font-size: 12px;
+    }
+
+    .scratch-hint-name {
+        font-size: 14px;
+    }
+
+    .scratch-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .scratch-action {
+        min-width: 104px;
+        min-height: 36px;
+        padding: 8px 13px;
+        font-size: 13px;
+    }
+}

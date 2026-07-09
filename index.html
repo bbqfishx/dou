@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>抽獎遊戲入口</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --ink: #fff8fb;
+            --muted: rgba(255, 248, 251, 0.72);
+            --panel: rgba(39, 34, 51, 0.78);
+            --panel-strong: rgba(48, 41, 63, 0.92);
+            --line: rgba(255, 248, 251, 0.16);
+            --shadow: rgba(18, 14, 28, 0.3);
+            --gold: #f0c27b;
+            --pink: #ef8bb6;
+            --violet: #8580c4;
+            --teal: #93cfc6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+            background: #211b2b;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background:
+                linear-gradient(115deg, rgba(147, 207, 198, 0.14), transparent 30%),
+                linear-gradient(245deg, rgba(240, 194, 123, 0.12), transparent 34%),
+                linear-gradient(180deg, #211b2b 0%, #372a45 52%, #4d3857 100%);
+            color: var(--ink);
+            font-family: "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            letter-spacing: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .launcher {
+            display: grid;
+            min-height: 100vh;
+            grid-template-rows: auto 1fr auto;
+            gap: 22px;
+            width: min(1040px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 22px;
+        }
+
+        .launcher-header {
+            display: flex;
+            min-width: 0;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .brand {
+            display: grid;
+            min-width: 0;
+            gap: 6px;
+        }
+
+        .brand-mark {
+            display: inline-grid;
+            width: fit-content;
+            grid-template-columns: auto auto;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .brand-dot {
+            width: 12px;
+            height: 12px;
+            border: 2px solid rgba(255, 248, 251, 0.76);
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--gold), var(--pink) 52%, var(--teal));
+            box-shadow: 0 0 18px rgba(239, 139, 182, 0.3);
+        }
+
+        .launcher-title {
+            margin: 0;
+            color: var(--ink);
+            font-size: clamp(28px, 4.5vw, 48px);
+            font-weight: 900;
+            line-height: 1.04;
+        }
+
+        .launcher-badge {
+            display: inline-grid;
+            min-height: 34px;
+            place-items: center;
+            padding: 0 14px;
+            border: 1px solid rgba(255, 248, 251, 0.18);
+            border-radius: 999px;
+            background: rgba(255, 248, 251, 0.08);
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .game-grid {
+            align-self: center;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .game-card {
+            --accent: var(--pink);
+            position: relative;
+            display: grid;
+            min-height: 148px;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            gap: 18px;
+            overflow: hidden;
+            padding: 20px;
+            border: 1px solid color-mix(in srgb, var(--accent) 42%, rgba(255, 248, 251, 0.18));
+            border-radius: 8px;
+            background:
+                linear-gradient(180deg, rgba(255, 248, 251, 0.11), rgba(255, 248, 251, 0.035)),
+                var(--panel);
+            box-shadow:
+                0 14px 26px var(--shadow),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+        }
+
+        .game-card::before {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, color-mix(in srgb, var(--accent) 74%, transparent) 0 4px, transparent 4px),
+                linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 52%);
+            content: "";
+            pointer-events: none;
+        }
+
+        .game-card:hover,
+        .game-card:focus-visible {
+            border-color: color-mix(in srgb, var(--accent) 70%, rgba(255, 248, 251, 0.34));
+            background:
+                linear-gradient(180deg, rgba(255, 248, 251, 0.15), rgba(255, 248, 251, 0.05)),
+                var(--panel-strong);
+            box-shadow:
+                0 18px 34px rgba(18, 14, 28, 0.42),
+                0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            outline: none;
+            transform: translateY(-3px);
+        }
+
+        .game-card:active {
+            transform: translateY(-1px);
+        }
+
+        .game-card-cow {
+            --accent: var(--gold);
+        }
+
+        .game-card-card {
+            --accent: var(--violet);
+        }
+
+        .game-card-scratch {
+            --accent: var(--teal);
+        }
+
+        .game-visual,
+        .game-info {
+            position: relative;
+        }
+
+        .game-visual {
+            display: grid;
+            width: 72px;
+            height: 72px;
+            place-items: center;
+        }
+
+        .game-icon {
+            display: grid;
+            width: 64px;
+            height: 64px;
+            place-items: center;
+            border: 1px solid color-mix(in srgb, var(--accent) 52%, rgba(255, 248, 251, 0.26));
+            border-radius: 8px;
+            background:
+                linear-gradient(180deg, rgba(255, 248, 251, 0.18), rgba(255, 248, 251, 0.06)),
+                color-mix(in srgb, var(--accent) 18%, rgba(39, 34, 51, 0.9));
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.12),
+                0 12px 18px rgba(18, 14, 28, 0.22);
+            color: color-mix(in srgb, var(--accent) 74%, #fff8fb);
+            font-size: 34px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .game-info {
+            display: grid;
+            min-width: 0;
+            gap: 12px;
+        }
+
+        .game-title {
+            margin: 0;
+            color: var(--ink);
+            font-size: 23px;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .game-enter {
+            display: inline-flex;
+            width: fit-content;
+            min-height: 34px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 7px 14px;
+            border: 1px solid color-mix(in srgb, var(--accent) 46%, rgba(255, 248, 251, 0.24));
+            border-radius: 999px;
+            background: rgba(255, 248, 251, 0.08);
+            color: rgba(255, 248, 251, 0.9);
+            font-size: 14px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .game-enter::after {
+            width: 8px;
+            height: 8px;
+            border-top: 2px solid currentColor;
+            border-right: 2px solid currentColor;
+            content: "";
+            transform: rotate(45deg);
+        }
+
+        .launcher-footer {
+            display: flex;
+            justify-content: center;
+            color: rgba(255, 248, 251, 0.52);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        @media (max-width: 980px) {
+            .launcher {
+                width: min(720px, calc(100% - 28px));
+            }
+
+            .game-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-card {
+                min-height: 126px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .launcher {
+                width: min(100% - 24px, 420px);
+                gap: 18px;
+                padding: 24px 0;
+            }
+
+            .launcher-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .launcher-badge {
+                min-height: 32px;
+                padding: 0 13px;
+            }
+
+            .game-grid {
+                gap: 12px;
+            }
+
+            .game-card {
+                min-height: 118px;
+                gap: 14px;
+                padding: 16px;
+            }
+
+            .game-visual {
+                width: 60px;
+                height: 60px;
+            }
+
+            .game-icon {
+                width: 56px;
+                height: 56px;
+                font-size: 30px;
+            }
+
+            .game-info {
+                gap: 10px;
+            }
+
+            .game-title {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="launcher" aria-labelledby="launcherTitle">
+        <header class="launcher-header">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <span class="brand-dot"></span>
+                    <span>Shared Lottery</span>
+                </div>
+                <h1 class="launcher-title" id="launcherTitle">抽獎遊戲入口</h1>
+            </div>
+            <div class="launcher-badge">共用獎項設定</div>
+        </header>
+
+        <section class="game-grid" aria-label="遊戲入口">
+            <a class="game-card game-card-cow" href="./cow.html" aria-label="進入轉蛋機">
+                <div class="game-visual" aria-hidden="true">
+                    <span class="game-icon">◎</span>
+                </div>
+                <div class="game-info">
+                    <h2 class="game-title">轉蛋機</h2>
+                    <span class="game-enter">進入</span>
+                </div>
+            </a>
+
+            <a class="game-card game-card-card" href="./card.html" aria-label="進入魔法卡牌">
+                <div class="game-visual" aria-hidden="true">
+                    <span class="game-icon">◇</span>
+                </div>
+                <div class="game-info">
+                    <h2 class="game-title">魔法卡牌</h2>
+                    <span class="game-enter">進入</span>
+                </div>
+            </a>
+
+            <a class="game-card game-card-scratch" href="./scratch.html" aria-label="進入刮刮樂">
+                <div class="game-visual" aria-hidden="true">
+                    <span class="game-icon">▤</span>
+                </div>
+                <div class="game-info">
+                    <h2 class="game-title">刮刮樂</h2>
+                    <span class="game-enter">進入</span>
+                </div>
+            </a>
+        </section>
+
+        <footer class="launcher-footer">shared-lottery</footer>
+    </main>
+</body>
+</html>
