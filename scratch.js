@@ -416,8 +416,8 @@ document.addEventListener("DOMContentLoaded", () => {
         scratchPrizeResult.style.removeProperty("--scratch-tone");
         scratchTicket?.style.removeProperty("--scratch-tone");
         scratchPrizeSymbol.textContent = "?";
-        scratchPrizeRarity.textContent = "刮刮樂";
-        scratchPrizeName.textContent = "待機中";
+        scratchPrizeRarity.textContent = "賞別";
+        scratchPrizeName.textContent = "獎項";
         renderScratchHints([]);
     }
 
@@ -426,8 +426,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        scratchPrizeResult.style.setProperty("--scratch-tone", getScratchTone(prize));
-        scratchTicket?.style.setProperty("--scratch-tone", getScratchTone(prize));
         scratchPrizeSymbol.textContent = prize.symbol || prize.rarity || "?";
         scratchPrizeRarity.textContent = prize.rarity || "獎項";
         scratchPrizeName.textContent = prize.name || "未命名獎項";

@@ -2,6 +2,15 @@
     box-sizing: border-box;
 }
 
+html,
+body,
+body * {
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
 :root {
     --lottery-ink: #5f4f3a;
     --lottery-text: #2a2230;

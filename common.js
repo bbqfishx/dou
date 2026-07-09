@@ -6,6 +6,17 @@
     const prizeSettingsStorageKey = "shared-lottery-prize-settings-v1";
     const sfxVolumeStorageKey = "shared-lottery-sfx-volume-v1";
 
+    setupPageInteractionGuards();
+
+    function setupPageInteractionGuards() {
+        document.addEventListener("selectstart", preventPageDefault, true);
+        document.addEventListener("dragstart", preventPageDefault, true);
+    }
+
+    function preventPageDefault(event) {
+        event.preventDefault();
+    }
+
     function createWorkspace(options = {}) {
         const settingsHost = document.querySelector(options.settingsSelector || "[data-common-region='settings']");
         const inventoryHost = document.querySelector(options.inventorySelector || "[data-common-region='inventory']");

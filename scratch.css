@@ -209,6 +209,8 @@ body[data-page="scratch"] .app-layout {
 }
 
 .scratch-ticket {
+    --scratch-tone: #cdbcf7;
+
     position: relative;
     display: grid;
     width: min(100%, 438px);
@@ -237,6 +239,8 @@ body[data-page="scratch"] .app-layout {
 }
 
 .scratch-prize-zone {
+    --scratch-tone: #cdbcf7;
+
     border-bottom: 1px dashed rgba(255, 247, 252, 0.28);
 }
 
@@ -279,10 +283,11 @@ body[data-page="scratch"] .app-layout {
     z-index: 1;
     display: grid;
     min-width: 0;
-    place-items: center;
-    align-content: center;
-    gap: 6px;
-    padding: 26px 24px 16px;
+    min-height: 0;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    align-items: stretch;
+    gap: 16px;
+    padding: 34px 24px 18px;
     background:
         radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--scratch-tone, #d8a7d7) 15%, transparent) 0 28%, transparent 58%),
         linear-gradient(180deg, rgba(255, 247, 252, 0.07), rgba(255, 247, 252, 0.025));
@@ -358,10 +363,15 @@ body[data-page="scratch"] .app-layout {
 .scratch-prize-symbol {
     position: relative;
     z-index: 1;
-    display: grid;
-    width: 76px;
-    height: 76px;
+    display: inline-grid;
+    width: min(100%, 122px);
+    aspect-ratio: 1;
+    align-self: center;
+    justify-self: center;
+    grid-template-columns: 1fr;
     place-items: center;
+    place-content: center;
+    padding-top: 2px;
     border: 2px solid color-mix(in srgb, var(--scratch-tone, #d8a7d7) 62%, rgba(255, 247, 252, 0.48));
     border-radius: 999px;
     background:
@@ -369,39 +379,72 @@ body[data-page="scratch"] .app-layout {
         linear-gradient(180deg, rgba(255, 247, 252, 0.86), rgba(255, 247, 252, 0.45)),
         color-mix(in srgb, var(--scratch-tone, #d8a7d7) 34%, rgba(255, 247, 252, 0.34));
     color: #372a45;
-    font-size: 35px;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    font-size: 60px;
     font-weight: 900;
-    line-height: 1;
+    line-height: 0.92;
+    text-align: center;
     text-shadow: 0 1px 0 rgba(255, 247, 252, 0.5);
     box-shadow:
         0 0 22px color-mix(in srgb, var(--scratch-tone, #d8a7d7) 34%, transparent),
         inset 0 0 18px rgba(255, 247, 252, 0.24);
 }
 
+.scratch-prize-copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: min(100%, 250px);
+    min-width: 0;
+    align-self: center;
+    justify-self: center;
+    grid-template-rows: auto auto;
+    align-content: center;
+    justify-items: center;
+    gap: 12px;
+    padding: 4px 0 2px;
+    text-align: center;
+}
+
 .scratch-prize-rarity {
     position: relative;
     z-index: 1;
+    display: block;
+    min-width: 0;
     color: #fff7fc;
-    font-size: 21px;
+    font-size: 40px;
     font-weight: 900;
-    line-height: 1;
+    line-height: 0.98;
+    text-align: center;
+    overflow-wrap: anywhere;
     text-shadow:
-        0 1px 0 rgba(35, 24, 52, 0.68),
-        0 0 12px color-mix(in srgb, var(--scratch-tone, #d8a7d7) 42%, transparent);
+        0 2px 0 rgba(35, 24, 52, 0.58),
+        0 0 18px color-mix(in srgb, var(--scratch-tone, #d8a7d7) 36%, transparent);
 }
 
 .scratch-prize-name {
     position: relative;
     z-index: 1;
+    display: block;
     max-width: 100%;
-    color: #fff7fc;
-    font-size: 27px;
-    font-weight: 900;
-    line-height: 1.12;
+    min-width: 0;
+    padding: 0;
+    color: rgba(255, 247, 252, 0.9);
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.2;
     overflow-wrap: anywhere;
+    text-align: center;
+    text-wrap: balance;
     text-shadow:
-        0 2px 0 rgba(35, 24, 52, 0.58),
-        0 0 18px color-mix(in srgb, var(--scratch-tone, #d8a7d7) 30%, transparent);
+        0 1px 0 rgba(35, 24, 52, 0.58),
+        0 0 12px color-mix(in srgb, var(--scratch-tone, #d8a7d7) 24%, transparent);
+}
+
+.scratch-board:not(.has-ticket) .scratch-prize-rarity,
+.scratch-board:not(.has-ticket) .scratch-prize-name {
+    color: rgba(255, 247, 252, 0.5);
+    text-shadow: none;
 }
 
 .scratch-canvas {
@@ -653,22 +696,30 @@ body[data-page="scratch"] .app-layout {
     }
 
     .scratch-prize {
-        gap: 6px;
-        padding: 24px 16px 14px;
+        gap: 10px;
+        padding: 32px 14px 14px;
     }
 
     .scratch-prize-symbol {
-        width: 64px;
-        height: 64px;
-        font-size: 30px;
+        width: min(100%, 96px);
+        height: auto;
+        padding-top: 2px;
+        font-size: 46px;
+    }
+
+    .scratch-prize-copy {
+        width: min(100%, 188px);
+        gap: 8px;
+        padding: 3px 0;
     }
 
     .scratch-prize-rarity {
-        font-size: 18px;
+        font-size: 30px;
     }
 
     .scratch-prize-name {
-        font-size: 22px;
+        font-size: 18px;
+        line-height: 1.2;
     }
 
     .scratch-hints {

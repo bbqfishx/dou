@@ -28,6 +28,15 @@
             box-sizing: border-box;
         }
 
+        html,
+        body,
+        body * {
+            -webkit-touch-callout: none;
+            -webkit-user-drag: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
         html {
             min-height: 100%;
             background: #211b2b;
@@ -373,5 +382,13 @@
 
         <footer class="launcher-footer">shared-lottery</footer>
     </main>
+    <script>
+        document.addEventListener("selectstart", preventPageDefault, true);
+        document.addEventListener("dragstart", preventPageDefault, true);
+
+        function preventPageDefault(event) {
+            event.preventDefault();
+        }
+    </script>
 </body>
 </html>
